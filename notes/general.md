@@ -6,7 +6,7 @@
 
 ## Useful links / Liens utiles
 
-- [OSOYOO Model-3 Introduction](https://osoyoo.com/?p=32320)
+- [OSOYOO Model-3 V2.0 Homepage](https://osoyoo.com/2020/05/22/osoyoo-model-3-v2-0-robot-learning-kit/)
 - [Arduino Reference](https://www.arduino.cc/reference/en/)
 - [Arduino IDE Download](https://www.arduino.cc/en/software)
 

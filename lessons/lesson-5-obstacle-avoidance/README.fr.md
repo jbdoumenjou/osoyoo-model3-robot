@@ -1,4 +1,4 @@
-# Leçon 4 — Évitement d'Obstacles
+# Leçon 5 — Évitement d'Obstacles
 
 ## Objectif
 
@@ -7,7 +7,7 @@ Utiliser le capteur ultrasonique et le servo pour détecter les obstacles et les
 ## Composants utilisés
 
 - Capteur ultrasonique HC-SR04
-- Servo-moteur (pour la rotation du capteur)
+- Servo-moteur (fait pivoter le capteur pour scanner à gauche et à droite)
 - Tout le matériel des leçons précédentes
 
 ## Étapes
@@ -15,7 +15,7 @@ Utiliser le capteur ultrasonique et le servo pour détecter les obstacles et les
 1. Monter le servo à l'avant du châssis.
 2. Fixer le capteur ultrasonique sur le bras du servo.
 3. Connecter le capteur (Trig, Echo) et le fil de signal du servo à l'Arduino.
-4. Téléverser le programme d'évitement d'obstacles depuis `../../code/lesson4_obstacle_avoidance/`.
+4. Téléverser le programme depuis `../../code/lesson5_obstacle_avoidance/`.
 5. Ajuster le seuil de distance minimale de sécurité dans le code.
 6. Tester dans une pièce avec différents obstacles.
 

@@ -1,6 +1,6 @@
 # Kit Robot OSOYOO Model-3 — Expériences & Notes
 
-Un journal d'apprentissage bilingue (français/anglais) pour les expériences en père et fils avec le [Kit Robot OSOYOO Model-3 V2.0](https://osoyoo.com/?p=32320).
+Un journal d'apprentissage bilingue (français/anglais) pour les expériences en père et fils avec le [Kit Robot OSOYOO Model-3 V2.0](https://osoyoo.com/2020/05/22/osoyoo-model-3-v2-0-robot-learning-kit/).
 
 **Objectif :** Assembler, programmer et faire évoluer la voiture robot tout en documentant chaque étape pour pouvoir revenir en arrière, partager ce qu'on a appris et aider d'autres personnes.
 
@@ -17,7 +17,7 @@ Le OSOYOO Model-3 est une plateforme de voiture robot compatible Arduino qui cou
 - La télécommande sans fil (infrarouge)
 - Les comportements autonomes (évitement d'obstacles, suivi de ligne)
 
-Page d'introduction officielle : <https://osoyoo.com/?p=32320>
+Page d'introduction officielle : <https://osoyoo.com/2020/05/22/osoyoo-model-3-v2-0-robot-learning-kit/>
 
 ---
 
@@ -29,8 +29,9 @@ osoyoo-model3-robot/
 │   ├── lesson-1-assembly/           # Assemblage & premier test moteur
 │   ├── lesson-2-ir-remote/          # Télécommande infrarouge
 │   ├── lesson-3-line-tracking/      # Mode suivi de ligne
-│   ├── lesson-4-obstacle-avoidance/ # Évitement d'obstacles ultrasonique
-│   └── lesson-5-advanced/           # Fonctionnalités avancées & expériences
+│   ├── lesson-4-dont-touch-me/      # Alerte ultrasonique « ne me touche pas »
+│   ├── lesson-5-obstacle-avoidance/ # Évitement d'obstacles autonome
+│   └── lesson-6-bluetooth/          # Contrôle via smartphone Bluetooth
 ├── code/                            # Programmes Arduino (.ino)
 ├── notes/                           # Notes générales, conseils, dépannage
 └── assets/
@@ -50,8 +51,9 @@ Chaque dossier de leçon contient :
 | 1 | Assemblage & test moteur | Non commencé |
 | 2 | Télécommande infrarouge | Non commencé |
 | 3 | Suivi de ligne | Non commencé |
-| 4 | Évitement d'obstacles | Non commencé |
-| 5 | Fonctionnalités avancées | Non commencé |
+| 4 | Ne me touche pas (alerte ultrasonique) | Non commencé |
+| 5 | Évitement d'obstacles | Non commencé |
+| 6 | Contrôle Bluetooth via smartphone | Non commencé |
 
 ---
 

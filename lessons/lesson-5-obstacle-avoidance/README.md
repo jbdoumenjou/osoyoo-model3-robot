@@ -1,4 +1,4 @@
-# Lesson 4 — Obstacle Avoidance
+# Lesson 5 — Obstacle Avoidance
 
 ## Goal
 
@@ -7,7 +7,7 @@ Use the ultrasonic sensor and servo to detect obstacles and steer around them au
 ## Components used
 
 - HC-SR04 ultrasonic sensor
-- Servo motor (for sensor rotation)
+- Servo motor (rotates the sensor to scan left and right)
 - Everything from previous lessons
 
 ## Steps
@@ -15,7 +15,7 @@ Use the ultrasonic sensor and servo to detect obstacles and steer around them au
 1. Mount the servo at the front of the chassis.
 2. Attach the ultrasonic sensor to the servo horn.
 3. Connect the sensor (Trig, Echo) and servo signal wire to the Arduino.
-4. Upload the obstacle-avoidance sketch from `../../code/lesson4_obstacle_avoidance/`.
+4. Upload the sketch from `../../code/lesson5_obstacle_avoidance/`.
 5. Tune the minimum safe distance threshold in the code.
 6. Test in a room with various obstacles.
 
