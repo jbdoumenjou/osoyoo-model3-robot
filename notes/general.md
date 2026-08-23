@@ -16,5 +16,13 @@
 
 ## Software / Logiciels
 
-- Arduino IDE version used: <!-- e.g. 2.x.x -->
-- Required libraries: <!-- list libraries installed -->
+- **Arduino IDE** — chosen for simplicity: official tool, one-click library install, works out of the box with all OSOYOO sketches.
+  - Download: <https://docs.arduino.cc/software/ide/>
+  - Version used: <!-- fill in after install, e.g. 2.x.x -->
+  - Required libraries: <!-- list as you install them -->
+
+## Tooling alternatives considered / Alternatives envisagées
+
+- **PlatformIO + VS Code** — better developer experience, but adds setup friction.
+- **TinyGo** — Go on Arduino is possible but library support for the OSOYOO sensors/shields is incomplete; drivers would need to be written by hand. Good challenge *after* completing the lessons in C.
+  - Possible future project: rewrite one lesson in TinyGo as a bonus experiment.
