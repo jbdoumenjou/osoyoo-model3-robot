@@ -72,7 +72,9 @@ PWM values on ENA/ENB (0–255) regulate speed.
 ## Software
 
 - Arduino IDE 1.1.16 or later
-- Sketch: download `lesson-1.zip` from the official page and upload to the board
+- Sketch: `../../code/lesson1/lesson1.ino`
+  - Source: <https://osoyoo.com/picture/2WD_Car_V2.0/code/lesson-1.zip>
+  - Note: the sketch uses `delay(1000)` (1 s per move), not 2 s as stated in the tutorial text.
 
 ## Test procedure
 

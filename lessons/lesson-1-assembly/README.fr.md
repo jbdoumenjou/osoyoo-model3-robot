@@ -72,7 +72,9 @@ Les valeurs PWM sur ENA/ENB (0–255) règlent la vitesse.
 ## Logiciel
 
 - Arduino IDE 1.1.16 ou version ultérieure
-- Programme : télécharger `lesson-1.zip` depuis la page officielle et téléverser sur la carte
+- Programme : `../../code/lesson1/lesson1.ino`
+  - Source : <https://osoyoo.com/picture/2WD_Car_V2.0/code/lesson-1.zip>
+  - Note : le programme utilise `delay(1000)` (1 s par mouvement), et non 2 s comme indiqué dans le texte du tutoriel.
 
 ## Procédure de test
 
