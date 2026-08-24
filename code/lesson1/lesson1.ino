@@ -90,8 +90,8 @@ void setup()
 {
   init_GPIO();
   go_Advance();//Forward
- 
-  delay(1000);
+
+  delay(3000);
   
   go_Back();//Reverse
  
