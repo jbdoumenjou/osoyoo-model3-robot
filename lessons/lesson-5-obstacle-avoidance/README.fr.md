@@ -73,4 +73,6 @@ Les mesures de distance et l'action choisie sont affichées sur le port Série p
 
 ## Problèmes & solutions
 
-<!-- Documenter les problèmes rencontrés et comment ils ont été résolus -->
+- **Le robot ne faisait que pivoter sur place, sans jamais avancer.** Une des deux roues (la gauche) ne tournait tout simplement pas, alors que l'autre fonctionnait normalement — symptôme classique d'une motricité asymétrique. On a écrit un petit programme de diagnostic, `../../code/diagnostics/motor_test/motor_test.ino`, qui fait tourner chaque moteur indépendamment (droit seul, puis gauche seul, puis les deux ensemble) pour repérer un côté mort ou faible d'un coup d'œil.
+  - Au final, rien d'électrique : une pelote de cheveux s'était enroulée autour du mécanisme de la roue et le bloquait physiquement. Une fois retirée, la roue a retrouvé sa liberté de mouvement, sans avoir besoin de retoucher au câblage.
+  - Bon réflexe à avoir avant de partir chasser un bug de câblage ou de code : vérifier d'abord que les roues tournent librement à la main. Un blocage physique — cheveux, bout de collier de serrage égaré, moutons de poussière — peut ressembler exactement à un moteur mort ou une mauvaise connexion.

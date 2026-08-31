@@ -73,4 +73,6 @@ Distance readings and the chosen action are printed to Serial for debugging.
 
 ## Issues & solutions
 
-<!-- Document any problems you hit and how you fixed them -->
+- **The robot only spun in place, never drove straight.** One wheel (left) simply wasn't turning while the other worked fine — classic symptom of an asymmetric drive. We wrote a small diagnostic sketch, `../../code/diagnostics/motor_test/motor_test.ino`, that drives each motor independently (right only, then left only, then both) so a dead/weak side is obvious at a glance.
+  - Turned out to be nothing electrical at all: a tangle of hair had wound itself around the wheel's mechanism and was physically jamming it. Cleared it out and the wheel span freely again, no rewiring needed.
+  - Good reminder before chasing wiring or code bugs: check that the wheels turn freely by hand first. A physical jam — hair, a stray zip-tie end, dust bunnies — can look exactly like a dead motor or a bad connection.
