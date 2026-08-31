@@ -19,7 +19,7 @@ Only one new part compared to Lesson 5.
 ## Wiring
 
 1. Plug the HC-02 module into its dedicated slot on the Motor Shield.
-2. **Move the two jumper caps to the D11/D4 position.** They ship set to D1/D0 — if left there, this sketch won't see any Bluetooth data. Move both caps to D11/D4 before uploading.
+2. **Move the two jumper caps to the D11/D4 position before uploading.** They ship set to D1/D0, which puts the module on the same pins as the USB/hardware UART — with the caps left there, sketch upload fails (`avrdude: ... not in sync: resp=0x00`, or the port becomes unreachable) because the HC-02 is interfering with the upload line. Move both caps to D11/D4 first, then upload.
 3. **Do not remove any wiring from Lesson 1** — the motor connections stay as they are.
 
 The module talks to the Arduino over `SoftwareSerial` on D11 (RX, wired to the module's TX) and D4 (TX, wired to the module's RX) — separate from the hardware UART (D0/D1) used by `Serial`/USB, so uploading and Bluetooth control don't conflict.
@@ -70,12 +70,17 @@ The command letter selects a motor action:
 
 ## Our notes
 
-<!-- Add your observations here -->
+- First upload attempt failed with the jumper caps still on D1/D0 (see Issues & solutions) — moving them to D11/D4 fixed the sync errors.
+- After that, uploads kept intermittently failing with the port disappearing entirely (`/dev/ttyACM0: No such file or directory`), cycling connect/disconnect. Turned out we were powering the robot from the computer's USB port alone, with the robot battery disconnected. Plugging in the robot battery (motors + HC-02 drawing power from it instead of USB) made the port stable and uploads/testing worked normally.
+- Once both fixes were in place, pairing and driving from the OSOYOO app worked as expected — all four turn directions and both gears responded.
 
 ## What we learned
 
-<!-- Fill in after completing the lesson -->
+- **A USB port alone often can't power the whole robot.** The Arduino's logic is fine on USB, but once motors (and a Bluetooth module) are in the picture, current draw spikes can exceed what the host's USB port supplies, causing the board to brown out and disconnect/reconnect in a loop. Keep the robot's own battery connected (shield switched on) whenever motors might run — during upload it's fine to leave it off, but for driving/testing, power the motors from the battery, not the PC's USB port.
+- **A failed upload can have two very different causes that look similar** at first glance: a wiring issue (jumper caps in the wrong position, blocking the UART) gives sync errors while the port still exists; a power issue (board browning out) makes the port disappear/reappear entirely. Checking whether `/dev/ttyACM0` (or equivalent) exists at all is a quick way to tell them apart.
 
 ## Issues & solutions
 
 - **Steering angle checks are always true.** `get_status()`'s `cs.angle` comparisons in the official sketch use `=` instead of `==` (e.g. `if(cs.angle=1)`), which *assigns* rather than compares — the condition is always truthy, so the first matching branch inside each turn case always fires regardless of the actual wheel angle. Left as-is here to match the official/stock sketch; worth fixing to `==` if you want the two-speed turn sharpness to actually work.
+- **Upload fails with `avrdude: ... not in sync: resp=0x00`.** Jumper caps were still on D1/D0 instead of D11/D4 (see Wiring above) — the HC-02 was sitting on the same pins as the USB upload line and interfering with it. Fix: move both caps to D11/D4.
+- **Upload fails with the port vanishing entirely** (`OS error: cannot open port /dev/ttyACM0: No such file or directory`, connect/disconnect looping in the OS). Not a sketch or jumper issue — the robot was powered only from the computer's USB port, and the combined current draw of the Arduino + motors + HC-02 browned out the port, causing the board to keep resetting. Fix: connect the robot's own battery (shield power switch on) so motors/module draw from it instead of USB; USB then only needs to power the Arduino's logic.
